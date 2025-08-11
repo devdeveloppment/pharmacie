@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Notifications</h1>
+
+<h2>Produits en rupture de stock</h2>
+<ul>
+    {% for produit in produits_rupture %}
+        <li>{{ produit.name }} (catégorie : {{ produit.category }})</li>
+    {% empty %}
+        <li>Aucun produit en rupture.</li>
+    {% endfor %}
+</ul>
+
+<h2>Produits expirés ou à expiration aujourd'hui</h2>
+<ul>
+    {% for produit in produits_expirant %}
+        <li>{{ produit.name }} (expire le {{ produit.date_expiration }})</li>
+    {% empty %}
+        <li>Aucun produit expiré aujourd'hui.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

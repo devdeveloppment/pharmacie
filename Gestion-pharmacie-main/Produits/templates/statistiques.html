@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Statistiques</h1>
+<ul>
+    <li>Total produits : {{ total_produits }}</li>
+    <li>Produits en rupture : {{ produits_en_rupture }}</li>
+    <li>Produits en stock faible (&le; 10) : {{ produits_faible_stock }}</li>
+    <li>Total des ventes : {{ total_ventes }} FCFA</li>
+</ul>
+<h2>Top 5 des produits les plus vendus</h2>
+<ol>
+    {% for p in produits_plus_vendus %}
+        <li>{{ p.produit__name }} ({{ p.total_vendu }})</li>
+    {% empty %}
+        <li>Aucune vente enregistrée.</li>
+    {% endfor %}
+</ol>
+{% endblock %}
